@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="block_ads">Block ads</string>
+    <string name="block_ads_description">Blocks audio ads, ad requests and display ad placements.</string>
+    <string name="hide_go_upsells">Hide Go upsells</string>
+    <string name="hide_go_upsells_description">Hides SoundCloud Go upgrade prompts and plan transition screens.</string>
+    <string name="enable_go_controls">Enable SoundCloud Go controls</string>
+    <string name="enable_go_controls_description">Enables client-side SoundCloud Go plan controls and offline sync and high-quality switches. SoundCloud\'s servers still restrict Go+ audio quality and offline downloads without a subscription.</string>
+    <string name="block_analytics">Block analytics</string>
+    <string name="block_analytics_description">Stops SoundCloud from dispatching analytics events.</string>
+    <string name="hide_consent_popup">Hide consent popup</string>
+    <string name="hide_consent_popup_description">Disables the OneTrust cookie consent popup and hides its banner.</string>
+    <string name="amoled_dark_theme">AMOLED dark theme</string>
+    <string name="amoled_dark_theme_description">Replaces dark theme surfaces with pure black for AMOLED displays.</string>
+</resources>
