@@ -1,0 +1,38 @@
+name: Verify SoundCloud Patches
+
+on:
+  push:
+    branches: ['ci/soundcloud-verify']
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/reseam/ci:2026.11.19
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and pack Reseam patches bundle
+        run: just check
+
+      - name: Verify SoundCloud patches in bundle manifest
+        run: |
+          build/engine/reseam bundle list build/reseam/reseam-patches.reseam | tee /tmp/bundle-list.txt
+          grep -F "com.soundcloud.android" /tmp/bundle-list.txt
+          for patch in \
+            "Block ads" \
+            "Hide Go upsells" \
+            "Enable SoundCloud Go controls" \
+            "Block analytics" \
+            "Hide consent popup" \
+            "AMOLED dark theme"; do
+            echo "Checking patch: $patch"
+            grep -F "$patch" /tmp/bundle-list.txt
+          done
+
+      - name: Upload built bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reseam-patches-soundcloud
+          path: build/reseam/reseam-patches.reseam
