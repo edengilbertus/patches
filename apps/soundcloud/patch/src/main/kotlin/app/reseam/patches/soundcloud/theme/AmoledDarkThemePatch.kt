@@ -29,20 +29,29 @@ val amoledDarkTheme = patch(SoundCloudPatchStrings.amoledDarkTheme) {
     enabledByDefault(false)
 
     execute {
+        var colorsPatched = 0
         for (name in amoledColorNames) {
             if (resources.exists("color", name, "")) {
                 resources.addColor(name, PURE_BLACK_HEX)
+                colorsPatched++
             }
             if (resources.exists("color", name, "night")) {
                 resources.addColor(name, PURE_BLACK_HEX, "night")
+                colorsPatched++
             }
         }
+        require(colorsPatched > 0) { "No SoundCloud dark theme colors found to override" }
 
+        require(resources.exists("drawable", "bth_footer_shape")) {
+            "SoundCloud drawable bth_footer_shape not found"
+        }
         for (drawable in listOf("bth_footer_shape", "bth_footer_shape_dark_surfaces")) {
             if (!resources.exists("drawable", drawable)) continue
             for (path in resources.paths("drawable", drawable).distinct()) {
                 files.editXml(path) {
-                    for (shape in findByTag("shape")) {
+                    val shapes = findByTag("shape")
+                    require(shapes.isNotEmpty()) { "Drawable $path contains no <shape> element" }
+                    for (shape in shapes) {
                         shape.children.filter { it.tag == "gradient" }.forEach { it.remove() }
                         val solid = shape.children.firstOrNull { it.tag == "solid" }
                             ?: createElement("solid").also { shape.appendChild(it) }

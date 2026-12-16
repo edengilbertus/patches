@@ -18,10 +18,12 @@ val hideConsentPopup = patch(SoundCloudPatchStrings.hideConsentPopup) {
     execute {
         privacyConsentControllerProvider.replace { returnValue(staticField(noopConsentInstance)) }
 
-        resources.editXml("layout", "fragment_ot_banner") {
-            root["android:layout_width"] = "0dp"
-            root["android:layout_height"] = "0dp"
-            root["android:visibility"] = "gone"
+        for (path in resources.paths("layout", "fragment_ot_banner").distinct()) {
+            files.editXml(path) {
+                root["android:layout_width"] = "0dp"
+                root["android:layout_height"] = "0dp"
+                root["android:visibility"] = "gone"
+            }
         }
     }
 }

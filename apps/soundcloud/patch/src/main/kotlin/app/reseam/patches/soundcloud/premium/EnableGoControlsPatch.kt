@@ -46,7 +46,7 @@ private val consumerPlanGoPlus = consumerPlanClass.enumConstant("GO_PLUS")
 
 private val userConsumerPlanConstructor =
     klass("com.soundcloud.android.configuration.plans.UserConsumerPlan").method("<init>") {
-        params(Type.String, Type.Boolean, Type.String, "java.util.List", Type.String, Type.String)
+        params(Type.String, Type.Boolean, Type.String, Type.List, Type.String, Type.String)
     }
 
 private val currentTier = defaultFeatureOperations.method("getCurrentTier") {

@@ -27,14 +27,15 @@ val SOUNDCLOUD: CompatiblePackage = SOUNDCLOUD_PACKAGE(
 val defaultFeatureOperations = klass("com.soundcloud.android.configuration.features.DefaultFeatureOperations")
 
 private val featureConstructor = klass("com.soundcloud.android.configuration.plans.Feature").method("<init>") {
-    params(Type.String, Type.Boolean, "java.util.List")
+    params(Type.String, Type.Boolean, Type.List)
 }
 
 /** Forces the named SoundCloud feature switches to enabled when parsed into `Feature`. */
 fun PatchRuntime.forceFeatureEnabled(vararg names: String) {
+    if (names.isEmpty()) return
     featureConstructor.before {
         for (name in names) {
-            whenTrue(param(0).callVirtual("java.lang.String", "equals", "(Ljava/lang/Object;)Z", string(name))) {
+            whenTrue(string(name).callVirtual("java.lang.String", "equals", "(Ljava/lang/Object;)Z", param(0))) {
                 param(1).assign(bool(true))
             }
         }
