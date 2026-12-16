@@ -12,6 +12,7 @@ import app.reseam.patches.soundcloud.SoundCloudPatchStrings
 import app.reseam.patches.soundcloud.core.SOUNDCLOUD
 
 private const val PURE_BLACK_HEX = "#FF000000"
+private const val PURE_BLACK_REF = "@android:color/black"
 private const val PURE_BLACK_ARGB = 0xFF000000.toInt()
 
 private val amoledColorNames = listOf(
@@ -29,7 +30,7 @@ val amoledDarkTheme = patch(SoundCloudPatchStrings.amoledDarkTheme) {
 
     execute {
         for (name in amoledColorNames) {
-            if (resources.exists("color", name)) {
+            if (resources.exists("color", name, "")) {
                 resources.addColor(name, PURE_BLACK_HEX)
             }
             if (resources.exists("color", name, "night")) {
@@ -39,12 +40,14 @@ val amoledDarkTheme = patch(SoundCloudPatchStrings.amoledDarkTheme) {
 
         for (drawable in listOf("bth_footer_shape", "bth_footer_shape_dark_surfaces")) {
             if (!resources.exists("drawable", drawable)) continue
-            resources.editXml("drawable", drawable) {
-                for (shape in findByTag("shape")) {
-                    shape.children.filter { it.tag == "gradient" }.forEach { it.remove() }
-                    val solid = shape.children.firstOrNull { it.tag == "solid" }
-                        ?: createElement("solid").also { shape.appendChild(it) }
-                    solid["android:color"] = PURE_BLACK_HEX
+            for (path in resources.paths("drawable", drawable).distinct()) {
+                files.editXml(path) {
+                    for (shape in findByTag("shape")) {
+                        shape.children.filter { it.tag == "gradient" }.forEach { it.remove() }
+                        val solid = shape.children.firstOrNull { it.tag == "solid" }
+                            ?: createElement("solid").also { shape.appendChild(it) }
+                        solid["android:color"] = PURE_BLACK_REF
+                    }
                 }
             }
         }
